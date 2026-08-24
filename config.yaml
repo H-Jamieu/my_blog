@@ -1,5 +1,98 @@
-baseURL: 'https://h-Jamieu.github.io/my_blog/'
-languageCode: "en"
-title: "My Research & Thoughts"
+baseURL: "https://h-Jamieu.github.io/my_blog/"
+locale: "en"
+title: "Amateur Scientist's Blog"
 theme: "PaperMod"
 
+pagination:
+  pagerSize: 10
+
+enableRobotsTXT: true
+buildDrafts: false
+buildFuture: false
+buildExpired: false
+
+minify:
+  disableXML: true
+  minifyOutput: true
+
+outputs:
+  home:
+    - HTML
+    - RSS
+    - JSON   # required for the search page
+
+params:
+  env: production
+  description: "Research notes, half-finished ideas, and things I found interesting."
+  author: "Hugo Hu"
+
+  defaultTheme: auto      # auto | light | dark
+  disableThemeToggle: false
+
+  ShowReadingTime: true
+  ShowShareButtons: false
+  ShowPostNavLinks: true
+  ShowBreadCrumbs: true
+  ShowCodeCopyButtons: true
+  ShowWordCount: true
+  ShowRssButtonInSectionTermList: true
+  ShowToc: true
+  TocOpen: false
+  hidemeta: false
+  hideSummary: false
+  comments: false
+
+  homeInfoParams:
+    Title: "Hi, I'm Jiamian Hu 👋, final year PhD."
+    Content: >
+      I write about research in progress — findings that aren't polished enough
+      for publication, but that I think are worth sharing. Expect half-finished
+      ideas, negative results, and the occasional tangent.
+      I may also share some investigations on specific topic.
+
+  socialIcons:
+    - name: github
+      url: "https://github.com/H-Jamieu"
+
+  assets:
+    disableHLJS: true
+    favicon: "/favicon.ico"
+
+  fuseOpts:
+    isCaseSensitive: false
+    shouldSort: true
+    location: 0
+    distance: 1000
+    threshold: 0.4
+    minMatchCharLength: 0
+    keys: ["title", "permalink", "summary", "content"]
+
+menu:
+  main:
+    - identifier: posts
+      name: Posts
+      url: /posts/
+      weight: 10
+    - identifier: archives
+      name: Archive
+      url: /archives/
+      weight: 20
+    - identifier: tags
+      name: Tags
+      url: /tags/
+      weight: 30
+    - identifier: search
+      name: Search
+      url: /search/
+      weight: 40
+
+markup:
+  highlight:
+    noClasses: false
+    codeFences: true
+    guessSyntax: true
+    lineNos: false
+    style: monokai
+  goldmark:
+    renderer:
+      unsafe: true   # allow raw HTML in posts (needed for some math/figure embeds)
