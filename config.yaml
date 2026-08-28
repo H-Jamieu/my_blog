@@ -94,5 +94,11 @@ markup:
     lineNos: false
     style: monokai
   goldmark:
+    extensions:
+      passthrough:
+        enable: true
+        delimiters:
+          block: [['\[', '\]'], ['$$', '$$']]
+          inline: [['\(', '\)']]
     renderer:
       unsafe: true   # allow raw HTML in posts (needed for some math/figure embeds)
